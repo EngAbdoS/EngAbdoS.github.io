@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=https://abdelrahman-swidan.pages.dev">
-  <link rel="canonical" href="https://abdelrahman-swidan.pages.dev">
   <title>Redirecting…</title>
-
+  <script>
+    (function () {
+      var target = "https://abdelrahman-swidan.pages.dev";
+      var dest = target + window.location.pathname + window.location.search + window.location.hash;
+      window.location.replace(dest);
+    })();
+  </script>
+  <link rel="canonical" href="https://abdelrahman-swidan.pages.dev" />
   <style>
     html, body {
       height: 100%;
@@ -17,12 +22,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(
-        135deg,
-        #0A0E27,
-        #1A1F3A,
-        #252B4A
-      );
+      background: linear-gradient(135deg, #0A0E27, #1A1F3A, #252B4A);
       color: #ffffff;
       text-align: center;
     }
@@ -34,27 +34,24 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .card h1 {
-      font-size: 20px;
-      margin: 0 0 8px;
-    }
-
-    .card p {
-      font-size: 14px;
-      opacity: 0.8;
-      margin: 0;
-    }
-
-    .card a {
-      color: #8ab4ff;
-    }
+    .card h1 { font-size: 20px; margin: 0 0 8px; }
+    .card p { font-size: 14px; opacity: 0.8; margin: 0; }
+    .card a { color: #8ab4ff; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Redirecting…</h1>
     <p>Taking you to my portfolio</p>
-    <p><a href="https://abdelrahman-swidan.pages.dev">Click here if not redirected</a></p>
+    <p><a id="fallback" href="https://abdelrahman-swidan.pages.dev">Click here if not redirected</a></p>
   </div>
+  <script>
+    // Make the manual fallback link path-aware too (for no-JS-redirect edge cases).
+    (function () {
+      var a = document.getElementById("fallback");
+      if (a) a.href = "https://abdelrahman-swidan.pages.dev" +
+        window.location.pathname + window.location.search + window.location.hash;
+    })();
+  </script>
 </body>
-</html>
+</html>   
